@@ -1,5 +1,3 @@
-_This documentation is for upcoming SDK 1.0.15._
-
 # Action Manifest files
 
 OpenVR uses a JSON file called the "action manifest" to allow developers to provide certain input details about their applications. Specifically, this file contains:
@@ -97,14 +95,14 @@ In this case, both forward and backward slashes are accepted. Relative paths are
 This array contains the list of binding files to load for this application. 
 
 **controller_type** - This is the name of the controller type that this binding file is for. Common controller types are:
+* frame_controller
+* knuckles
 * vive_controller
 * vive_cosmos_controller
 * oculus_touch
 * holographic_controller
 * gamepad
-* knuckles
-* knuckles_ev1
-* hpmotioncontroller (HP reverb G2 controller?)
+* hpmotioncontroller
 
 Controller types are defined by controller device vendors. For your Application you should attempt to author a binding for common controllers being used.
 
@@ -126,6 +124,7 @@ This array contains a list of all actions used by the application. Actions can b
 * vibration - The action is a output haptic vibration. Include one of these per type of haptic output in your application so they can be bound to different output devices if the user has them available. Examples include haptics due to firing a gun (that would usually be bound directly to a controller) or haptics from getting shot (which could be bound to a feedback vest worn on the chest).
 * pose - The action is the 6-DOF position and orientation of a device tracked by the tracking system. 
 * skeleton - The action is used to retrieve bone transform data from controllers that support skeletal animation. Actions of type Skeleton also need to set the **skeleton** parameter to identify which skeleton they are expecting. The supported skeletons are /skeleton/hand/left and /skeleton/hand/right.
+* eyetracking - The action is used to retrieve eye tracking data. This action can be used to call two functions in IVRInput GetEyeTrackingDataRelativeToNow and GetEyeTrackingDataForNextFrame.
 
 ## Action Sets
 This array contains information about each action set that is used to drive the binding editor.
